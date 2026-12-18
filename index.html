@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ek Baar Phir… Bubu? ❤️</title>
+<meta name="claude:search" content="A romantic, interactive apology story for someone named Areeba. It has flip-card memories, three gentle questions, a typed apology, an envelope with a handwritten letter, and soft background music. Pink, cream, lavender and midnight blue with floating hearts and twinkling stars.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Caveat:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d1030;--bg2:#241a4a;--pink:#ffb8d1;--rose:#ff7fa8;--cream:#fff4e6;--lav:#c9b6ff;--ink:#3b2a4a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 70%) fixed;background-color:var(--bg1);color:var(--cream);font-family:Poppins,system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+#sky,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(201,182,255,.8);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.fh{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7;filter:drop-shadow(0 0 6px rgba(255,127,168,.7))}
+@keyframes rise{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(var(--r));opacity:0}}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:var(--cream);font-size:20px;cursor:pointer}
+.screen{position:relative;z-index:1;display:none;min-height:100vh;padding:64px 22px 40px;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:560px;margin:0 auto}
+.screen.active{display:flex;animation:fin .9s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;margin:0 0 14px;line-height:1.25}
+h1{font-size:clamp(30px,8vw,44px);background:linear-gradient(90deg,var(--pink),var(--cream),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,6vw,30px);color:var(--pink)}
+p{line-height:1.7;font-size:16px;margin:0 0 14px}
+.sub{color:#e6dcff;max-width:420px}
+.btn{font-family:inherit;font-size:16px;color:var(--ink);background:linear-gradient(135deg,var(--pink),var(--lav));border:0;border-radius:999px;padding:14px 28px;margin-top:14px;cursor:pointer;box-shadow:0 8px 30px rgba(255,127,168,.35);transition:transform .2s,box-shadow .2s;animation:glow 2.8s ease-in-out infinite}
+.btn:active{transform:scale(.96)}
+@keyframes glow{50%{box-shadow:0 8px 40px rgba(255,184,209,.7)}}
+.opt{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;color:var(--cream);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;margin:8px 0;cursor:pointer;backdrop-filter:blur(6px);transition:.25s;animation:fin .6s both}
+.opt:active,.opt:hover{background:rgba(255,184,209,.22);border-color:var(--pink);transform:translateX(4px)}
+.big{font-size:60px;margin-bottom:6px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:12px 0}
+.card{perspective:800px;height:170px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;font-size:13px;line-height:1.5}
+.front{background:linear-gradient(145deg,rgba(255,184,209,.25),rgba(201,182,255,.2));border:1px solid rgba(255,255,255,.25);font-family:"Playfair Display",serif;font-size:15px}
+.front b{font-size:30px;display:block;margin-bottom:8px}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,var(--cream),#ffd9e6);color:var(--ink);font-size:12.5px}
+.prog{font-size:13px;color:var(--lav);letter-spacing:.1em;margin-bottom:10px}
+.react{min-height:48px;font-family:Caveat,cursive;font-size:24px;color:var(--pink);margin-top:10px}
+.msg{background:rgba(255,255,255,.07);border:1px solid rgba(255,184,209,.3);border-radius:22px;padding:22px 20px;text-align:left;min-height:260px;width:100%;white-space:pre-wrap;line-height:1.8;font-size:15.5px;box-shadow:0 0 40px rgba(201,182,255,.15)}
+.cur::after{content:"|";animation:bl 1s steps(2) infinite;color:var(--pink)}
+@keyframes bl{50%{opacity:0}}
+.env{position:relative;width:260px;height:170px;margin:26px auto;cursor:pointer;animation:flo 3s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-10px)}}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#ffd9e6,#e9d9ff);border-radius:10px;box-shadow:0 14px 40px rgba(255,127,168,.4)}
+.env .flap{position:absolute;top:0;left:0;width:100%;height:100px;background:linear-gradient(180deg,#f7c3d8,#e3cdfb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:3}
+.env .seal{position:absolute;top:78px;left:50%;transform:translateX(-50%);font-size:30px;z-index:4;transition:opacity .4s}
+.env .paper{position:absolute;left:12px;right:12px;top:10px;bottom:10px;background:var(--cream);border-radius:6px;transition:transform .9s .5s;z-index:1}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .paper{transform:translateY(-70px)}
+.letter{display:none;background:var(--cream);color:var(--ink);border-radius:8px;padding:26px 22px;font-family:Caveat,cursive;font-size:26px;line-height:1.55;text-align:left;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);background-image:repeating-linear-gradient(transparent,transparent 39px,rgba(201,150,190,.25) 40px)}
+.letter.show{display:block;animation:fin 1s both}
+.letter{font-size:22px;line-height:38px;background-image:repeating-linear-gradient(transparent,transparent 37px,rgba(201,150,190,.25) 38px)}
+.letter p{font-family:Caveat,cursive;font-size:22px;line-height:38px;margin:0 0 38px;color:var(--ink)}
+.letter p.ps{color:#d94f80;font-size:26px;line-height:40px;text-align:center}
+.letter p.sig{text-align:right;color:#d94f80;font-weight:700}
+.letter .sg{color:#d94f80;font-weight:700;margin-top:10px}
+.choices{width:100%;margin-top:14px}
+.reply{background:rgba(255,255,255,.08);border:1px solid rgba(255,184,209,.35);border-radius:20px;padding:20px;margin-top:16px;line-height:1.7;animation:fin .8s both}
+.hint{font-size:13px;color:var(--lav);opacity:.8}
+h1{background-size:200% auto;animation:sh 7s linear infinite}@keyframes sh{to{background-position:200% center}}
+.sp{position:fixed;pointer-events:none;z-index:30;font-size:16px;animation:spk .9s ease-out forwards}@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.card:hover .front{box-shadow:0 0 28px rgba(255,184,209,.45)}
+.letter{box-shadow:0 0 60px rgba(255,184,209,.35),0 20px 60px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="hearts"></div>
+<button id="mute" aria-label="Music on or off">🔇</button>
+
+<section class="screen active" id="s0">
+  <div class="big">❤️</div>
+  <h1>Assalamu Alaikum, Bubu ❤️</h1>
+  <p class="sub">Ek chhoti si journey hai… kuch yaadein, kuch sawaal aur dil se nikli ek maafi.</p>
+  <button class="btn" data-go="1">Chalo dekhein 🥹</button>
+  <p class="hint" style="margin-top:18px">Music ke saath behtar lagega 🎧</p>
+</section>
+
+<section class="screen" id="s1">
+  <h2>Hamari Yaadein</h2>
+  <p class="sub">Har card ko chhoo kar dekho ✨</p>
+  <div class="grid" id="grid"></div>
+  <div class="prog" id="cnt">0 / 4</div>
+  <button class="btn" id="n1" data-go="2" style="display:none">Aage chalein →</button>
+</section>
+
+<section class="screen" id="s2">
+  <div class="prog" id="qp"></div>
+  <h2 id="qt"></h2>
+  <div class="choices" id="qo"></div>
+  <div class="react" id="qr"></div>
+</section>
+
+<section class="screen" id="s3">
+  <h2>Dil Se… 💌</h2>
+  <div class="msg cur" id="typed"></div>
+  <p class="hint" id="skip" style="margin-top:12px">Tap karo to poora dekhne ke liye</p>
+  <button class="btn" id="n3" data-go="4" style="display:none">Ek cheez aur hai… 💌</button>
+</section>
+
+<section class="screen" id="s4">
+  <h2 id="et">Ek chhota sa surprise</h2>
+  <div class="env" id="env"><div class="body"></div><div class="paper"></div><div class="flap"></div><div class="seal">❤️</div></div>
+  <p class="hint" id="eh">Envelope ko tap karo</p>
+  <div class="letter" id="letter">
+    <p>Meri Bubu, ❤️</p><p>Jaana, pata hai aapko? Kuch rishte zindagi mein sirf milte nahi, balki zindagi ka ek hissa ban jaate hain. Aap bhi mere liye kuch aisi hi hain.</p><p>Aapse baat karna, aapki chhoti-chhoti baatein sunna, aapka naraz hona, phir manana, bina kisi wajah ke hansna… ye sab meri zindagi ke woh hisse hain jinhe main kabhi khona nahi chahta tha.</p><p>Mujhe aaj bhi woh din yaad hai jab hum pehli baar mile the, 14 March 2023. Aapke saamne hona, aapko dekhna aur woh alag sa sukoon mehsoos karna… shayad main kabhi lafzon mein bayaan nahi kar paaunga. Woh mulaqat mere liye sirf ek yaad nahi, balki meri zindagi ka ek bahut khoobsurat hissa hai, jise main aaj bhi apne dil ke kareeb rakhta hoon.</p><p>Jaana, maine bahut kuch socha hai in guzre hue dino mein. Kai baar dil ki baat kehne ka mann hua, kai baar aapko message likha, phir mita diya. Har baar bas yahi sochta raha ki kaash ek baar phir pehle ki tarah baat ho jaaye.</p><p>Main maanta hoon ki mujhse galti hui. Maine aapke jazbaat ko us waqt woh ahmiyat nahi di jiske aap haqdar the. Aapko takleef pahunchi aur iska mujhe dil se afsos hai. Kaash main us waqt thoda aur samajhdaar hota, thoda aur sabr karta aur aapki baat ko samajhne ki koshish karta.</p><p>Lekin jaana, meri mohabbat kabhi kam nahi hui. Aapki jagah mere dil mein aaj bhi wahi hai. Itne waqt ke baad bhi aapki yaadein utni hi kareeb hain jitni pehle hua karti thi.</p><p>Main chahta hoon ki hum phir se woh chhoti-chhoti baatein karein, ghanton tak baatein karein, ek doosre ki din bhar ki kahani sunein, ek doosre ki khushi ki wajah banein.</p><p>Jo adhoori baatein reh gayi hain, unhe poora karna hai. Jo khwaab humne saath dekhe the, unhe haqeeqat banana hai. Aur sabse zaroori, is baar ek doosre ko pehle se bhi zyada samajhna hai.</p><p>Main aapse sirf ek baar phir apni zindagi mein aane ki guzarish kar raha hoon. Wapas aa jaiye na jaana. Aapke saath woh apnapan, woh sukoon aur woh khoobsurat sa rishta phir se jeena chahta hoon.</p><p>Main chahta hoon ki aapko meri baaton se nahi, mere badlav se yakeen ho. Aapki har chhoti feeling ko samjhun, aapki baaton ko dhyaan se sunun aur kabhi apne gusse ko humare rishte se bada na hone doon.</p><p>Bubu, ek baar phir hum apni kahani ko khoobsurat bana sakte hain na? 🥹</p><p>Mujhe aapki bahut yaad aati hai. Aapki awaaz, aapki baatein, aapka woh andaaz… sab kuch.</p><p>Bas ab aur itni dooriyan nahi chahiye jaana. Dil chahta hai ki phir se aap mere saath hon, hum phir se ek doosre ke apne banein.</p><p>Please Bubu, maaf kar dijiye na. Wapas aa jaiye. Ek baar phir mera haath thaam lijiye. Main is baar apni mohabbat ko sirf alfaazon mein nahi, har roz apne amal se dikhana chahta hoon.</p><p>I miss you so much, Bubu. I love you. ❤️</p><p class="sig">Aapka, hamesha aapko chahne wala. 🥹🤍</p><p class="ps">Ek baar phir se hum?<br>Iss baar gusse se nahi, samajhdaari se.<br>Shikayaton se nahi, baaton se.<br>Aur sirf waadon se nahi, unhe nibhaane se.</p>
+    <div class="sg" style="text-align:center">I miss you, Bubu. 🥹❤️</div><div id="endmark" style="height:2px"></div>
+  </div>
+  <div class="choices" id="fin" style="display:none">
+    <button class="opt" data-c="0">Chalo phir se baat karte hain ❤️</button>
+    <button class="opt" data-c="1">Abhi nahi, shayad baad mein 🤍</button>
+  </div>
+  <div class="reply" id="reply" style="display:none"></div>
+</section>
+
+<section class="screen" id="s5">
+  <div class="big">🌙</div>
+  <h1>Thank you for reading my little surprise, Areeba.</h1>
+  <h2 style="margin-top:10px">You’re special. Always.</h2>
+  <p class="hint" style="margin-top:20px">Jo bhi tumhara faisla ho, uski izzat hai. ✨</p>
+</section>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+// stars
+(function(){var s=$("sky");for(var i=0;i<60;i++){var d=document.createElement("div");d.className="star";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=Math.random()*3+"s";d.style.animationDuration=2+Math.random()*3+"s";s.appendChild(d)}})();
+// floating hearts
+var emo=["❤️","💗","💖","🤍","✨","💜"];
+function heart(){var h=document.createElement("div");h.className="fh";h.textContent=emo[Math.floor(Math.random()*emo.length)];h.style.left=Math.random()*100+"%";h.style.fontSize=12+Math.random()*18+"px";h.style.setProperty("--dx",(Math.random()*80-40)+"px");h.style.setProperty("--r",(Math.random()*60-30)+"deg");h.style.animationDuration=7+Math.random()*6+"s";$("hearts").appendChild(h);setTimeout(function(){h.remove()},14000)}
+setInterval(heart,1100);
+function burst(n){for(var i=0;i<n;i++)setTimeout(heart,i*90)}
+
+// music (synthesized, no files)
+var ac=null,master=null,on=false,step=0,timer=null;
+var chords=[[220,261.63,329.63],[174.61,220,261.63],[130.81,196,261.63],[196,246.94,293.66]];
+var arp=[523.25,659.25,783.99,659.25,880,783.99,659.25,523.25];
+function note(f,t,d,type,v){var o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.6,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.1)}
+function bar(){var t=ac.currentTime+.05,c=chords[step%4];c.forEach(function(f){note(f/2,t,4.2,"sine",.05);note(f,t,4.2,"triangle",.03)});
+for(var i=0;i<8;i++){note(arp[(i+step*2)%8]*(step%4==1?.84:1),t+i*.5,1.6,"sine",.035)}step++}
+function startMusic(){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
+if(ac.state==="suspended")ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.9,ac.currentTime+1.5);if(!timer){bar();timer=setInterval(bar,4000)}on=true;$("mute").textContent="🔊"}catch(e){}}
+function stopMusic(){try{if(master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.5)}}catch(e){}on=false;$("mute").textContent="🔇"}
+$("mute").onclick=function(){on?stopMusic():startMusic()};
+
+document.addEventListener("pointerdown",function(e){for(var i=0;i<7;i++){var s=document.createElement("span");s.className="sp";s.textContent=["✨","💗","✦"][i%3];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";var a=Math.random()*6.28,d=30+Math.random()*40;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.appendChild(s);setTimeout(function(x){x.remove()},900,s)}});
+// navigation
+function go(n){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$("s"+n).classList.add("active");window.scrollTo(0,0);burst(6);if(n==2)q(0);if(n==3)typeIt()}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){if(b.dataset.go==="1"&&!on)startMusic();go(+b.dataset.go)}});
+
+// memory cards
+var mem=[["📍","Hamari pehli mulaqaat","14 March 2023. Wo mulaqat sirf ek yaad nahi, meri zindagi ka ek bahut khoobsurat hissa hai."],
+["📸","Hamari pehli photograph","Ek tasveer, jisme sirf chehre nahi, ek shuruaat thi. Aaj bhi usse dekhkar dil muskura deta hai."],
+["🌙","Lambi baatein","Raat ke wo lambe baatcheet, jahan waqt ka pata hi nahi chalta tha. Tumhari awaaz sukoon thi."],
+["✨","Chhote chhote pal","Kuch bhi bada nahi tha, phir bhi sab kuch khaas tha. Wahi chhote pal sabse zyada yaad aate hain."]];
+var seen=0;
+mem.forEach(function(m){var c=document.createElement("div");c.className="card";c.innerHTML='<div class="in"><div class="face front"><b>'+m[0]+'</b>'+m[1]+'</div><div class="face back">'+m[2]+'</div></div>';
+c.onclick=function(){if(!c.classList.contains("f")){c.classList.add("f");seen++;$("cnt").textContent=seen+" / 4";burst(4);if(seen==4){$("n1").style.display="inline-block"}}};$("grid").appendChild(c)});
+
+// questions
+var Q=[{t:"Agar hum dobara milen toh sabse pehle kya karogi?",o:["Smile karungi ❤️","Hug karungi 🥹","Thodi narazgi dikhaungi 🙈","Sab bhool kar baat karungi."],r:["Jo bhi tumhara dil kahe, wahi sahi hai. ❤️","Ye soch kar hi dil halka ho gaya 🥹","Wo bhi bilkul jayaz hai. Tumhara haq hai 🙈","Tumhari nazar mein sukoon hi sukoon hai."]},
+{t:"Kya ek galti kisi ki saari achhi yaadon ko khatam kar sakti hai?",o:["Nahi, agar dil se maafi ho.","Waqt aur actions batayenge."],r:["Main koshish karunga ki maafi dil se lage. ❤️","Bilkul sahi. Main actions se dikhaunga."]},
+{t:"Kya hum apni kahani ko ek nayi shuruaat de sakte hain?",o:["Ek chance ❤️","Pehle baat karte hain."],r:["Shukriya, main is par khara utarne ki koshish karunga. ❤️","Baat karna hi sabse achha pehla kadam hai."]}];
+function q(i){$("qp").textContent="Sawaal "+(i+1)+" / 3";$("qt").textContent=Q[i].t;$("qr").textContent="";var box=$("qo");box.innerHTML="";
+Q[i].o.forEach(function(x,k){var b=document.createElement("button");b.className="opt";b.style.animationDelay=(k*.15)+"s";b.textContent=x;b.onclick=function(){box.querySelectorAll(".opt").forEach(function(e){e.disabled=true});b.style.borderColor="#ffb8d1";$("qr").textContent=Q[i].r[k];burst(5);setTimeout(function(){i<2?q(i+1):go(3)},1900)};box.appendChild(b)})}
+
+// typing
+var AP="Jaana, main maanta hoon mujhse galti hui. Maine aapke jazbaat ko samajhne mein der kar di. Mera irada kabhi aapko hurt karna nahi tha, lekin main samajhta hoon ki meri wajah se aapko takleef hui.\n\nMain sirf alfaazon se nahi, apne actions se badlav dikhana chahta hoon. Aapki feelings, aapki izzat aur aapki khushi mere liye bahut important hain.\n\nMain aapse ek chance maang raha hoon, koi zabardasti nahi kar raha. Aapka faisla jo bhi ho, main uski izzat karunga.\n\nI genuinely miss you, Bubu. ❤️";
+var ti=0,tt=null;
+function done(){clearInterval(tt);$("typed").textContent=AP;$("typed").classList.remove("cur");$("skip").style.display="none";$("n3").style.display="inline-block"}
+function typeIt(){ti=0;$("typed").textContent="";$("typed").classList.add("cur");$("n3").style.display="none";$("skip").style.display="block";clearInterval(tt);
+tt=setInterval(function(){ti+=1;$("typed").textContent=AP.slice(0,ti);if(ti>=AP.length)done()},38)}
+$("typed").onclick=function(){if(ti<AP.length)done()};
+
+// envelope
+$("env").onclick=function(){var e=$("env");if(e.classList.contains("open"))return;e.classList.add("open");$("eh").style.display="none";burst(14);
+setTimeout(function(){e.style.display="none";$("letter").classList.add("show");$("et").textContent="Tumhare liye 🤍"},1700);
+setTimeout(function(){var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){$("fin").style.display="block";o.disconnect()}},{threshold:1});o.observe($("endmark"))},2500)};
+var R=["Shukriya, Areeba. Ye mere liye bahut matlab rakhta hai. Hum dheere dheere, izzat aur samajhdaari ke saath baat karenge. ❤️",
+"Bilkul, koi dabaav nahi. Tumhara faisla jo bhi ho, main uski izzat karta hoon. Bas itna yaad rakhna ki tum special ho. 🤍",
+"Samajh gaya, aur ye bilkul theek hai. Tumhari feelings ka poora haq hai. Mujhe bas itna chahiye ki tum khush aur sukoon se raho. Take care, Bubu. 🌙"];
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){$("fin").style.display="none";var r=$("reply");r.style.display="block";r.innerHTML=R[+b.dataset.c]+'<br><button class="btn" id="end">Aage →</button>';burst(10);$("end").onclick=function(){go(5);burst(25)}}});
+</script>
+</body>
+</html>
